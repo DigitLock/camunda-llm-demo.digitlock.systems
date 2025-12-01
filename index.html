@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='58' fill='%233c5ff8'/><text x='50' y='50' font-family='Arial, sans-serif' font-size='70' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>I K</text></svg>">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camunda LLM Demo - DigitLock Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(35deg, #3c5ff8 0%, #67c9e7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 20px 15px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px 40px;
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 6px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .author {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #444;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .features {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+
+        .features h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .features li {
+            color: #555;
+            padding: 4px 0;
+            padding-left: 26px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3c5ff8;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .link-card {
+            background: linear-gradient(35deg, #3c5ff8 20%, #67c9e7 100%);
+            color: white;
+            padding: 18px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(60, 95, 248, 0.3);
+        }
+
+        .link-card-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .link-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .link-card-desc {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .credentials {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 10px 16px;
+            margin-bottom: 18px;
+        }
+
+        .credentials h4 {
+            color: #856404;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .credentials p {
+            color: #856404;
+            font-size: 12px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .footer-section {
+            margin-bottom: 8px;
+        }
+        .footer-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .footer-content {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .footer a {
+            color: #3c5ff8;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 95%;
+            max-height: 95vh;
+            overflow: auto;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .features h4 i,
+        .credentials h4 i,
+        .footer-title i {
+            margin-right: 8px;
+            color: #3c5ff8;
+        }
+
+        .features li i {
+            position: absolute;
+            left: 0;
+            color: #3c5ff8;
+            font-size: 16px;
+        }
+
+        .link-card-icon i {
+            font-size: 48px;
+        }
+
+        .docs-links {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        }
+
+        .doc-link-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .doc-link-item:hover {
+            background: #e3f2fd;
+            border-color: #1976d2;
+            transform: translateX(5px);
+        }
+
+        .doc-icon {
+            font-size: 28px;
+            color: #3c5ff8;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .doc-content {
+            flex: 1;
+        }
+
+        .doc-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .doc-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .doc-arrow {
+            font-size: 16px;
+            color: #999;
+        }
+
+        .doc-link-item:hover .doc-arrow {
+            color: #1976d2;
+        }
+
+        a[href="https://portfolio.digitlock.systems"]:hover {
+            background: #2a4dd0 !important;
+            transform: translateX(-5px);
+            box-shadow: 0 4px 12px rgba(60,95,248,0.4) !important;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+<div style="background: linear-gradient(35deg, #c3cfe2 0%, #f5f7fa 100%); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 14px;">
+    <a href="https://portfolio.digitlock.systems" style="display: inline-flex; align-items: center; gap: 10px; background: #3c5ff8; color: white; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: all 0.3s; box-shadow: 0 2px 6px rgba(60,95,248,0.3);">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Portfolio</span>
+    </a>
+    
+    <span style="color: #888; font-size: 20px; font-weight: 300;">›</span>
+    
+    <div style="background: rgba(255,255,255,0.7); color: #555; padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; border: 1px dashed #ccc;">
+        Camunda LLM Demo
+    </div>
+</div>
+
+        <h1 style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <img src="/static/camunda-icon.png" style="height: 38px;">
+            <span>Camunda with</span>
+            <img src="/static/openai-icon.webp" style="height: 34px;">
+            <span>LLM Integration</span>
+        </h1>
+        <p class="subtitle" style="text-align: center;">Simplified Ticket Refund Business Process Demo</p>
+        <p class="author" style="text-align: center;">Portfolio Project by Igor Kudinov</p>
+
+        <div class="description">
+            <p>
+                Production-ready BPMN 2.0 workflow for automated airline ticket refund processing. 
+                Built with <strong>Camunda Platform 7</strong> and powered by <strong>OpenAI GPT-4o-mini</strong>, showcasing intelligent 
+                fare rule analysis through the External Task pattern.
+            </p>
+        </div>
+
+        <div class="features">
+            <h4><i class="fas fa-clipboard-list"></i> Key Features</h4>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> Automated ticket refund workflow with BPMN 2.0</li>
+                <li><i class="fas fa-check-circle"></i> LLM-powered fare rule analysis using External Task pattern</li>
+                <li><i class="fas fa-check-circle"></i> Retry logic with error handling and boundary events</li>
+                <li><i class="fas fa-check-circle"></i> PostgreSQL database for process persistence</li>
+                <li><i class="fas fa-check-circle"></i> Custom Go-based history viewer for process monitoring</li>
+            </ul>
+        </div>
+
+        <div class="links" style="grid-template-columns: 1fr 1fr;">
+            <a href="#" id="view-diagram-btn" class="link-card">
+                <div class="link-card-icon"><i class="fas fa-project-diagram"></i></div>
+                <div class="link-card-title">View BPMN Diagram</div>
+                <div class="link-card-desc">Interactive process flow visualization</div>
+            </a>
+
+            <a href="#" id="view-docs-btn" class="link-card">
+                <div class="link-card-icon"><i class="fas fa-book-open"></i></div>
+                <div class="link-card-title">Documentation</div>
+                <div class="link-card-desc">Architecture, tests & technical details</div>
+            </a>
+
+            <a href="https://camunda.camunda-llm-demo.digitlock.systems" class="link-card">
+                <div class="link-card-icon"><i class="fas fa-cogs"></i></div>
+                <div class="link-card-title">Camunda Cockpit</div>
+                <div class="link-card-desc">Monitor and manage process instances</div>
+            </a>
+
+            <a href="https://history.camunda-llm-demo.digitlock.systems" class="link-card">
+                <div class="link-card-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="link-card-title">Process History</div>
+                <div class="link-card-desc">View execution timeline and analytics</div>
+            </a>
+
+        </div>
+
+        <div class="credentials">
+            <h4><i class="fas fa-lock"></i> Access Credentials</h4>
+            <p>To access Camunda Cockpit, please contact the project owner for credentials.</p>
+        </div>
+
+        <div class="footer">
+            <div class="footer-section">
+                <div class="footer-title"><i class="fas fa-box"></i> Repository Structure</div>
+                <div class="footer-content">
+                    <a href="https://github.com/DigitLock/camunda-llm-ticket-refund" target="_blank">Main Project</a> - BPMN workflows, LLM worker, deployment configs<br>
+                    <a href="https://github.com/DigitLock/camunda-history-viewer" target="_blank">History Viewer</a> - Go-based process monitoring dashboard
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <div class="footer-title"><i class="fas fa-tools"></i> Tech Stack</div>
+                <div class="footer-content">
+                    <span class="tech-badge">Camunda 7.21</span>
+                    <span class="tech-badge">OpenAI GPT-4o-mini</span>
+                    <span class="tech-badge">Go 1.21</span>
+                    <span class="tech-badge">Python 3.11</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">Docker</span>
+                    <span class="tech-badge">Nginx</span>
+                </div>
+            </div>
+
+            <div class="footer-section" style="text-align: center; color: #999; margin-top: 12px;">
+                Built by DigitLock
+            </div>
+        </div>
+    </div>
+
+<div id="bpmn-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2 style="margin-bottom: 15px; color: #333;">BPMN Process Diagram</h2>
+        <img src="/static/diagram.png" style="width: 100%; height: auto; border-radius: 8px;">
+    </div>
+</div>
+
+<div id="docs-modal" class="modal">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="modal-close" id="docs-modal-close">&times;</span>
+        <h2 style="margin-bottom: 10px; color: #333;"><i class="fas fa-book-open"></i> Documentation</h2>
+        <p style="color: #666; margin-bottom: 25px; font-size: 14px;">Comprehensive technical documentation hosted on Confluence</p>
+
+        <div class="docs-links">
+            <a href="https://igor-kudinov.atlassian.net/wiki/external/MmUzMDBiNmExNzI0NGFjMDlhNjI4NGQyM2E3OTZjZTI" target="_blank" class="doc-link-item">
+                <div class="doc-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="doc-content">
+                    <div class="doc-title">Project Overview</div>
+                    <div class="doc-desc">Introduction, features, and business context</div>
+                </div>
+                <div class="doc-arrow"><i class="fas fa-external-link-alt"></i></div>
+            </a>
+
+            <a href="https://igor-kudinov.atlassian.net/wiki/external/OTE1MDczOWZmYmJlNGJmMTlmODNkZTc1ODE4YTMyZTU" target="_blank" class="doc-link-item">
+                <div class="doc-icon"><i class="fas fa-sitemap"></i></div>
+                <div class="doc-content">
+                    <div class="doc-title">Architecture Documentation</div>
+                    <div class="doc-desc">System design, components, and data flow</div>
+                </div>
+                <div class="doc-arrow"><i class="fas fa-external-link-alt"></i></div>
+            </a>
+
+            <a href="https://igor-kudinov.atlassian.net/wiki/external/NGYxYjYxY2Q4MWVkNDQ5ODljMWQ1NjE0MGM1NDBhZjE" target="_blank" class="doc-link-item">
+                <div class="doc-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="doc-content">
+                    <div class="doc-title">Test Results & Scenarios</div>
+                    <div class="doc-desc">Detailed test documentation and coverage</div>
+                </div>
+                <div class="doc-arrow"><i class="fas fa-external-link-alt"></i></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('bpmn-modal');
+const modalTrigger = document.getElementById('view-diagram-btn');
+const modalClose = document.querySelector('.modal-close');
+const docsModal = document.getElementById('docs-modal');
+const docsTrigger = document.getElementById('view-docs-btn');
+const docsClose = document.getElementById('docs-modal-close');
+
+modalTrigger.onclick = function(e) {
+    e.preventDefault();
+    modal.style.display = 'flex';
+}
+
+modalClose.onclick = function() {
+    modal.style.display = 'none';
+}
+
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = 'none';
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        modal.style.display = 'none';
+    }
+});
+
+docsTrigger.onclick = function(e) {
+    e.preventDefault();
+    docsModal.style.display = 'flex';
+}
+
+docsClose.onclick = function() {
+    docsModal.style.display = 'none';
+}
+
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = 'none';
+    }
+    if (event.target == docsModal) {
+        docsModal.style.display = 'none';
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        modal.style.display = 'none';
+        docsModal.style.display = 'none';
+    }
+});
+</script>
+</body>
+</html>
